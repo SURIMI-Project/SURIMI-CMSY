@@ -31,8 +31,17 @@ ENV RPY2_R_HOME=/usr/lib/R
 ENV R_LIBS_USER=/usr/local/lib/R/site-library
 ENV R_ENVIRON_USER=/usr/lib/R/etc/Renviron
 
-# Install R packages that depend on JAGS
-RUN Rscript -e "install.packages(c('rjags', 'R2jags', 'stringr'), repos='https://cloud.r-project.org')"
+# Pin the JAGS R packages to versions known to work together.
+# Resolving unpinned versions from CRAN can install a newer R2jags that requires
+# rjags >= 5.2, while this image uses the JAGS system library and rjags 4.17.
+# Pinning also prevents future CRAN updates from silently changing CMSY++ behavior.
+# R2jags 0.8-9 additionally requires abind and R2WinBUGS.
+# The final package namespaces and libraries are verified; the build fails rather
+# than producing an image that appears successful but cannot load R2jags.
+RUN Rscript -e "install.packages(c('coda', 'stringr', 'abind', 'R2WinBUGS'), repos='https://cloud.r-project.org')" \
+    && Rscript -e "install.packages('https://cran.r-project.org/src/contrib/Archive/rjags/rjags_4-17.tar.gz', repos=NULL, type='source', dependencies=TRUE)" \
+    && Rscript -e "install.packages('https://cran.r-project.org/src/contrib/Archive/R2jags/R2jags_0.8-9.tar.gz', repos=NULL, type='source', dependencies=TRUE)" \
+    && Rscript -e "stopifnot(requireNamespace('rjags', quietly=TRUE), requireNamespace('R2jags', quietly=TRUE)); cat('rjags=', as.character(packageVersion('rjags')), ' R2jags=', as.character(packageVersion('R2jags')), '\n'); library(rjags); library(R2jags)"
 
 # Install snpar from GitHub
 RUN Rscript -e "install.packages('remotes', repos='https://cloud.r-project.org')" \
