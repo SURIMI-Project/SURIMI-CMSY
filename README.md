@@ -31,7 +31,7 @@ Create a docker image from the Dockerfile in the root of the repository. The ima
 Start Docker Desktop and make sure it is running. Then run the following command in the command line:
 
 ```bash
-C:\Users\<user>\source\repos\SURIMI-CMSY>docker build -f Dockerfile . -t rikkert242/cmsy:latest
+C:\Users\<user>\source\repos\SURIMI-CMSY>docker build -f Dockerfile . -t ghcr.io/surimi-project/surimicmsy:latest
 ```
 
 Achtung: Sometimes this may take 50 minutes!!!!
@@ -39,14 +39,14 @@ Achtung: Sometimes this may take 50 minutes!!!!
 To run it, execute the following command. You can then connect Postman to http://localhost:12360 and send messages to the container
 
 ```bash
-C:\Users\<user>\source\repos\SURIMI-CMSY>docker run -p 5021:5021 rikkert242/cmsy:latest
+C:\Users\<user>\source\repos\SURIMI-CMSY>docker run -p 5021:5021 ghcr.io/surimi-project/surimicmsy:latest
 ```
 
 ### Push
 After the image is created, you can push it to a docker registry. The following command will push the image to the docker hub. Make sure you are logged in to the docker hub before running this command.
-As an example the rikkert242/cmsy image is used. You can change this to your own docker hub username and image name.
+As an example the ghcr.io/surimi-project/surimicmsy image is used. You can change this to your own docker hub username and image name.
 ```bash
-C:\Users\<user>\source\repos\SURIMI-CMSY>docker push rikkert242/cmsy:latest
+C:\Users\<user>\source\repos\SURIMI-CMSY>docker push ghcr.io/surimi-project/surimicmsy:latest
 ```
 
 ## Virtual Environment
