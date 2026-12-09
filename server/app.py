@@ -28,14 +28,6 @@ def _build_server():
 
     VaultService.LoadVaultSecretsInEnvironmentVariables()  # Load secrets from Vault into environment variables
 
-    # Print all environment variables
-    logging.info("=" * 80)
-    logging.info("Environment Variables:")
-    logging.info("=" * 80)
-    for key, value in sorted(os.environ.items()):
-        logging.info(f"{key}: {value}")
-    logging.info("=" * 80)
-
     ver = load_version("surimi_surimi_protocol_grpc_python")
     logging.info(f"Starting gRPC Server... with protocol version: {ver}")
 
